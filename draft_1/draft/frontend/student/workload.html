@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Workload Detector - ClassIO</title>
+    <link rel="stylesheet" href="../css/features.css">
+</head>
+
+<body class="role-student" data-page="student-workload">
+    <!-- Slide-Out Navigation Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+    <aside class="nav-drawer" id="navDrawer" aria-label="Main Navigation" aria-hidden="true">
+        <div class="drawer-header">
+            <a href="../pages/student-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="closeNavBtn" aria-label="Close menu">
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div>
+                <p class="drawer-section-label">WORKSPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/student-dashboard.html">Dashboard</a></li>
+                    <li><a href="classroom.html">Classrooms</a></li>
+                    <li><a href="assignment.html">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="workload.html" class="active" aria-current="page">Workload Detector</a></li>
+                    <li><a href="learning-recovery.html">Learning Recovery</a></li>
+                </ul>
+            </div>
+
+            
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">S</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Student</h4>
+                    <p id="drawerProfileRole">Student Account</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <span aria-hidden="true">↪</span> Log out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="menuToggleBtn"
+                    aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/student-dashboard.html" class="logo">
+                    Class<span class="logo-emphasis">IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span class="profile-avatar-small" id="profileInitial">S</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">S</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Student</h3>
+                                <p class="profile-role" id="profileRole">Student</p>
+                                <p class="profile-email" id="profileEmail">student@classio.learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="student-workload-main">
+
+        <!-- Hero Section -->
+        <section class="workload">
+            <div class="attendance-hero-inner">
+                <div>
+                    <span class="section-eyebrow">SMART SUPPORT MODULE</span>
+                    <h1>Academic Workload Detector</h1>
+                    <p>
+                        Catch overlapping deadlines early, rank high-priority tasks,
+                        manage prerequisite dependencies, and pace your study week before pressure spikes.
+                    </p>
+                    <div class="hero-action-group">
+                        <a href="assignment.html" class="btn-primary">Open Assignments</a>
+                        <a href="#upcomingDeadlinesSection" class="btn-secondary">View Deadlines</a>
+                    </div>
+                </div>
+
+                <div class="attendance-threshold-box">
+                    <span class="threshold-label">WORKLOAD LEVEL</span>
+                    <strong class="threshold-value" id="workloadLevelValue">High</strong>
+                    <span class="threshold-status is-warning" id="workloadLevelStatus">Overlap detected</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI Summary Strip (4 -> 2 -> 1) -->
+        <div class="attendance-cards" aria-label="Workload summary">
+            <div class="attendance-card">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                </div>
+                <h3>Total Assignments</h3>
+                <p class="card-value" id="kpiTotalTasks">0</p>
+                <span class="card-note" id="kpiTotalNote">Synced with Assignments</span>
+            </div>
+
+            <div class="attendance-card is-accent">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Pending Tasks</h3>
+                <p class="card-value" id="kpiPendingTasks">0</p>
+                <span class="card-note" id="kpiPendingNote">Remaining submissions</span>
+            </div>
+
+            <div class="attendance-card is-success">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h3>Completed Tasks</h3>
+                <p class="card-value" id="kpiCompletedTasks">0</p>
+                <span class="card-note" id="kpiCompletionNote">Submitted &amp; evaluated</span>
+            </div>
+
+            <div class="attendance-card is-primary">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>Due Next 7 Days</h3>
+                <p class="card-value" id="kpiUpcomingDeadlines">0</p>
+                <span class="card-note" id="kpiUpcomingNote">Immediate focus window</span>
+            </div>
+        </div>
+
+        <!-- Current Workload Status & Pressure Meter -->
+        <section class="workload-status">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">PRESSURE ANALYSIS</span>
+                    <h2>Current Workload Status</h2>
+                </div>
+                <span class="section-meta" id="workloadPressureBadge">Calculating...</span>
+            </div>
+
+            <div class="workload-status-panel" id="workloadStatusPanel">
+                <div class="status-panel-header">
+                    <div>
+                        <h3 id="workloadStatusTitle">Analyzing your schedule...</h3>
+                        <p id="workloadStatusDesc"></p>
+                    </div>
+                    <strong class="pressure-score-readout" id="workloadPressurePct">0%</strong>
+                </div>
+
+                <div class="progress-track pressure-track" role="progressbar"
+                    aria-labelledby="workloadStatusTitle" aria-valuemin="0" aria-valuemax="100"
+                    aria-valuenow="0" id="workloadPressureBar">
+                    <div class="progress-fill pressure-fill" id="workloadPressureFill"></div>
+                </div>
+
+                <div class="overlap-chips-wrap" id="workloadOverlapList"></div>
+            </div>
+        </section>
+
+        <!-- Priority Tasks -->
+        <section class="priority-tasks">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">FOCUS QUEUE</span>
+                    <h2>Priority Tasks</h2>
+                </div>
+                <span class="section-meta" id="priorityTasksMeta">0 active tasks</span>
+            </div>
+
+            <div class="workload-grid-3" id="priorityTasksGrid">
+                <!-- Populated by js/workload.js -->
+            </div>
+
+            <p class="empty-state" id="priorityEmptyState" hidden>
+                All caught up! No pending tasks remain in your priority queue.
+            </p>
+        </section>
+
+        <!-- Upcoming Deadlines Table -->
+        <section class="upcoming-deadlines" id="upcomingDeadlinesSection">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">TIMELINE</span>
+                    <h2>Upcoming Deadlines</h2>
+                </div>
+                <span class="section-meta" id="deadlinesCountMeta">0 tasks</span>
+            </div>
+
+            <div class="workload-toolbar">
+                <div class="table-search-inline">
+                    <div class="classroom-search">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <label for="deadlineSearch" class="sr-only">Search upcoming deadlines</label>
+                        <input type="search" id="deadlineSearch"
+                            placeholder="Search assignment, subject, or topic...">
+                    </div>
+                    <button type="button" class="search-table-btn" id="deadlineSearchBtn">
+                        Search
+                    </button>
+                </div>
+
+                <div class="workload-filter-selects">
+                    <label for="deadlineSubjectFilter" class="sr-only">Filter by subject</label>
+                    <select id="deadlineSubjectFilter" class="toolbar-select">
+                        <option value="all">All Subjects</option>
+                    </select>
+
+                    <label for="deadlinePriorityFilter" class="sr-only">Filter by priority</label>
+                    <select id="deadlinePriorityFilter" class="toolbar-select">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Assignment</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>Time Left</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deadlinesTableBody">
+                        <!-- Populated by js/workload.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" id="deadlinesEmptyState" hidden>
+                No deadlines match your current search or filter.
+            </p>
+        </section>
+
+        <!-- Interactive Task Dependencies -->
+        <section class="task-dependencies">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">STEP BREAKDOWN</span>
+                    <h2>Task Dependencies</h2>
+                </div>
+                <span class="section-meta" id="dependenciesMeta">Complete prerequisites to unlock next steps</span>
+            </div>
+
+            <div class="dependencies-grid" id="dependenciesGrid">
+                <!-- Populated by js/workload.js -->
+            </div>
+        </section>
+
+        <!-- Smart Recommendations -->
+        <section class="workload-recommendation">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">ACTION PLAN</span>
+                    <h2>Smart Recommendations</h2>
+                </div>
+                <a href="learning-recovery.html" class="section-meta rec-link">Open Learning Recovery &rarr;</a>
+            </div>
+
+            <ol class="recommendations-list" id="recommendationsList">
+                <!-- Populated dynamically by js/workload.js -->
+            </ol>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/workload.js"></script>
+</body>
+
+</html>

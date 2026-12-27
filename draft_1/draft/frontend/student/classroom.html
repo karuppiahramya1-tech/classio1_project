@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Classrooms - ClassIO</title>
+    <link rel="stylesheet" href="../css/features.css">
+</head>
+
+<body class="role-student" data-page="student-classrooms">
+    <!-- Slide-Out Navigation Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+    <aside class="nav-drawer" id="navDrawer" aria-label="Main Navigation" aria-hidden="true">
+        <div class="drawer-header">
+            <a href="../pages/student-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="closeNavBtn" aria-label="Close menu">
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div>
+                <p class="drawer-section-label">WORKSPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/student-dashboard.html">Dashboard</a></li>
+                    <li><a href="classroom.html" class="active" aria-current="page">Classrooms</a></li>
+                    <li><a href="assignment.html">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="workload.html">Workload Detector</a></li>
+                    <li><a href="learning-recovery.html">Learning Recovery</a></li>
+                </ul>
+            </div>
+                
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">S</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Student</h4>
+                    <p id="drawerProfileRole">Student Account</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <span aria-hidden="true">↪</span> Log out
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="menuToggleBtn"
+                    aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/student-dashboard.html" class="logo">
+                    Class<span class="logo-emphasis">IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="plus-menu-container">
+                    <button type="button" class="add-class-btn" id="plusMenuBtn"
+                        aria-label="Join classroom" aria-controls="plusDropdown" aria-expanded="false">
+                        +
+                    </button>
+
+                    <div class="plus-dropdown" id="plusDropdown" hidden>
+                        <button type="button" class="plus-dropdown-item" id="menuJoinClassBtn">
+                            <strong>Join Classroom</strong>
+                            <span>Enter a class code from your teacher</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span class="profile-avatar-small" id="profileInitial">S</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">S</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Student</h3>
+                                <p class="profile-role" id="profileRole">Student</p>
+                                <p class="profile-email" id="profileEmail">student@classio.learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="student-classroom-main">
+
+        <!-- Hero Section -->
+        <section class="classroom-hero">
+            <div class="classroom-hero-content">
+                <span class="section-eyebrow">LEARNING SPACES</span>
+                <h1>My Classrooms</h1>
+                <p>
+                    Access enrolled subjects, download shared study materials,
+                    and stay connected with assignments and attendance across every class.
+                </p>
+
+                <div class="hero-action-group">
+                    <button type="button" class="btn-primary" id="heroJoinClassBtn">
+                        + Join Classroom
+                    </button>
+                    <a href="#myClassrooms" class="btn-secondary">
+                        Browse Enrolled
+                    </a>
+                </div>
+            </div>
+
+            <div class="classroom-hero-decoration">
+                <div class="hero-decoration-card">
+                    <div class="decoration-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <strong>Learn. Track. Recover.</strong>
+                    <p id="heroClassSummary">3 enrolled classrooms synced with ClassIO.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary KPI Strip (4 -> 2 -> 1) -->
+        <div class="attendance-cards" aria-label="Classroom summary">
+            <div class="attendance-card">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+                <h3>Enrolled Classes</h3>
+                <p class="card-value" id="kpiEnrolledCount">0</p>
+                <span class="card-note">Active semester 2026</span>
+            </div>
+
+            <div class="attendance-card is-success">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                </div>
+                <h3>Study Materials</h3>
+                <p class="card-value" id="kpiMaterialsCount">0</p>
+                <span class="card-note">Shared by teachers</span>
+            </div>
+
+            <div class="attendance-card is-accent">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Pending Tasks</h3>
+                <p class="card-value" id="kpiPendingTasks">0</p>
+                <span class="card-note">From Assignments</span>
+            </div>
+
+            <div class="attendance-card is-primary">
+                <div class="card-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h3>Active Batch</h3>
+                <p class="card-value" id="kpiBatchLabel">CSE - A</p>
+                <span class="card-note">Primary enrolled group</span>
+            </div>
+        </div>
+
+        <!-- Enrolled Classrooms Grid -->
+        <section class="classroom-section" id="myClassrooms">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ENROLLED COURSES</span>
+                    <h2>My Enrolled Classrooms</h2>
+                    <p>Select any classroom to inspect its overview, join code, and shared resources.</p>
+                </div>
+
+                <button type="button" class="btn-primary" id="sectionJoinClassBtn">
+                    + Join with Code
+                </button>
+            </div>
+
+            <div class="classroom-toolbar">
+                <div class="classroom-search">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <label for="classroomSearch" class="sr-only">Search enrolled classrooms</label>
+                    <input type="search" id="classroomSearch"
+                        placeholder="Search by subject, teacher, code, or batch...">
+                </div>
+
+                <label for="classroomFilter" class="sr-only">Filter classrooms by subject</label>
+                <select id="classroomFilter" class="toolbar-select">
+                    <option value="all">All Subjects</option>
+                </select>
+            </div>
+
+            <div class="classroom-grid" id="classroomGrid">
+                <!-- Dynamically populated by js/student-classroom.js -->
+            </div>
+
+            <p class="empty-state" id="classroomEmptyState" hidden>
+                No classrooms match your search. Try another keyword or join a classroom using a class code.
+            </p>
+        </section>
+
+        <!-- Selected Classroom Details -->
+        <section class="classroom-section" id="classroomDetailsSection" hidden>
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SELECTED SPACE OVERVIEW</span>
+                    <h2 id="detailClassroomTitle">Java Programming (CSE - A)</h2>
+                    <p id="detailClassroomDesc">Core Java, OOP principles, collections framework, and exception handling.</p>
+                </div>
+
+                <button type="button" class="copy-code-btn" id="copyDetailCodeBtn" data-code="JAVA-402">
+                    Copy Class Code
+                </button>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-box">
+                    <small>Class Code</small>
+                    <strong id="detailClassCode">JAVA-402</strong>
+                    <p>Synced with ClassIO</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Instructor</small>
+                    <strong id="detailInstructorText">Prof. Ramya</strong>
+                    <p id="detailSubjectText">Computer Science</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Section / Batch</small>
+                    <strong id="detailSectionText">CSE - A</strong>
+                    <p>Active Semester 2026</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>Shared Resources</small>
+                    <strong id="detailMaterialsText">1 Material</strong>
+                    <p>Notes &amp; practice guides</p>
+                </div>
+            </div>
+
+            <div class="student-quick-links">
+                <a href="assignment.html" class="quick-link-chip">View Assignments &rarr;</a>
+                <a href="attendance.html" class="quick-link-chip">Check Attendance &rarr;</a>
+                <a href="learning-recovery.html" class="quick-link-chip is-accent">Learning Recovery &rarr;</a>
+            </div>
+        </section>
+
+        <!-- Study Materials (Read-Only for Students) -->
+        <section class="classroom-section" id="studyMaterials">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SHARED RESOURCES</span>
+                    <h2>Study Materials</h2>
+                    <p>Notes, slides, and practice guides uploaded by teachers for your enrolled classrooms.</p>
+                </div>
+            </div>
+
+            <div class="classroom-toolbar">
+                <div class="table-search-inline">
+                    <div class="classroom-search">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <label for="materialSearch" class="sr-only">Search study materials</label>
+                        <input type="search" id="materialSearch"
+                            placeholder="Search notes, guides, or formats...">
+                    </div>
+                    <button type="button" class="search-table-btn" id="materialSearchBtn">
+                        Search
+                    </button>
+                </div>
+
+                <label for="materialFilter" class="sr-only">Filter materials by classroom</label>
+                <select id="materialFilter" class="toolbar-select">
+                    <option value="all">All Classrooms</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Classroom</th>
+                            <th>Format</th>
+                            <th>Uploaded Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materialsTableBody">
+                        <!-- Dynamically populated by js/student-classroom.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Join Classroom Modal -->
+    <div class="modal-overlay" id="joinClassroomModal" hidden>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="joinClassModalTitle">
+            <div class="modal-header">
+                <div>
+                    <span class="section-eyebrow">ENTER INVITE CODE</span>
+                    <h3 id="joinClassModalTitle">Join Classroom</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closeJoinClassBtn" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <form id="joinClassroomForm">
+                <label for="joinClassCode">Class Code</label>
+                <input type="text" id="joinClassCode" placeholder="e.g. OS-614 or NET-730" required>
+                <small class="form-hint">
+                    Try sample codes: <strong>OS-614</strong> (Operating Systems) or <strong>NET-730</strong> (Computer Networks), or paste any code created by your teacher.
+                </small>
+
+                <div class="modal-actions">
+                    <button type="button" class="section-outline-btn" id="cancelJoinClassBtn">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Join Classroom
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Material Preview Modal -->
+    <div class="modal-overlay" id="materialPreviewModal" hidden>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+            <div class="modal-header">
+                <div>
+                    <span class="section-eyebrow">RESOURCE PREVIEW</span>
+                    <h3 id="previewModalTitle">Study Material</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="closePreviewModalBtn" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <div class="material-preview-box" id="materialPreviewBody"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="section-outline-btn" id="closePreviewBtn">
+                    Close
+                </button>
+                <button type="button" class="btn-primary" id="downloadMaterialBtn">
+                    Download Resource
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/classroom.js"></script>
+</body>
+
+</html>

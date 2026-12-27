@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Classrooms - ClassIO</title>
+    <link rel="stylesheet" href="../css/teacher-features.css">
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+    <aside class="nav-drawer" id="navDrawer" aria-label="Navigation menu" aria-hidden="true">
+
+        <div class="drawer-header">
+            <a href="../pages/teacher-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="closeNavBtn" aria-label="Close menu">
+                ×
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-nav" aria-label="Primary navigation">
+                <p class="drawer-section-label">TEACHING SPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/teacher-dashboard.html">Dashboard</a></li>
+                    <li><a href="classrooms.html" class="active">Classrooms</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="knowledge-gap-map.html">Knowledge Gap Map</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">R</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Ramya</h4>
+                    <p id="drawerProfileRole">Teacher</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="menuToggleBtn"
+                    aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/teacher-dashboard.html" class="logo">
+                    Class<span>IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="plus-menu-container">
+                    <button type="button" class="add-class-btn" id="plusMenuBtn"
+                        aria-label="Create or join classroom" aria-controls="plusDropdown"
+                        aria-expanded="false" title="Create or Join Classroom">
+                        +
+                    </button>
+
+                    <div class="plus-dropdown" id="plusDropdown" hidden>
+                        <button type="button" class="plus-dropdown-item" id="menuCreateClassBtn">
+                            <strong>Create Classroom</strong>
+                            <span>Start a new class and generate a class code</span>
+                        </button>
+                        <button type="button" class="plus-dropdown-item" id="menuJoinClassBtn">
+                            <strong>Join Classroom</strong>
+                            <span>Enter a class code to join an existing classroom</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span id="profileInitial">R</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">R</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Ramya</h3>
+                                <p class="profile-role" id="profileRole">Teacher</p>
+                                <p class="profile-email" id="profileEmail">teacher@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="feature-main classroom-page">
+
+        <!-- HERO SECTION -->
+        <section class="feature-hero classroom-hero">
+
+            <div class="classroom-hero-content">
+                <h1>Classroom Management</h1>
+                <p>
+                    Create new classrooms, join existing courses using a class code,
+                    and share study materials with your students in one place.
+                </p>
+            </div>
+
+            <div class="classroom-hero-decoration">
+                <div class="hero-decoration-card">
+                    <span class="decoration-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </span>
+                    <strong>Create. Join. Share.</strong>
+                    <p>Organize your classes, codes, and resources effortlessly.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLASSROOMS GRID -->
+        <section class="classroom-section" id="myClassrooms">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Classrooms</h2>
+                    <p>Manage classrooms you created or joined using a class code.</p>
+                </div>
+
+                <div class="section-heading-actions">
+                    <button type="button" class="btn-secondary section-outline-btn" id="sectionJoinClassBtn">
+                        Join Classroom
+                    </button>
+                    <button type="button" class="btn-primary" id="sectionCreateClassBtn">
+                        + Create Classroom
+                    </button>
+                </div>
+            </div>
+
+            <div class="classroom-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="classroomSearch"
+                        placeholder="Search classrooms, subjects, or class codes..."
+                        aria-label="Search classrooms">
+                </div>
+            </div>
+
+            <div class="classroom-grid" id="classroomGrid"></div>
+
+            <p class="classroom-empty-state" id="classroomEmptyState" hidden>
+                No classrooms found. Try another search or create/join a classroom.
+            </p>
+
+        </section>
+
+        <!-- SELECTED CLASSROOM OVERVIEW -->
+        <section class="classroom-details-section" id="classroomDetailsSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SELECTED CLASSROOM</span>
+                    <h2 id="detailClassroomTitle">Java Programming (CSE - A)</h2>
+                    <p id="detailClassroomDesc">
+                        Core Java, OOP principles, collections framework, and exception handling.
+                    </p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-box">
+                    <small>SUBJECT</small>
+                    <strong id="detailSubjectText">Computer Science</strong>
+                    <p>Course department</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>SECTION / BATCH</small>
+                    <strong id="detailSectionText">CSE - A</strong>
+                    <p>Active class section</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>CLASS CODE</small>
+                    <div class="detail-code-row">
+                        <strong id="detailClassCode">JAVA-402</strong>
+                        <button type="button" class="copy-code-btn" id="copyDetailCodeBtn"
+                            data-code="JAVA-402">Copy</button>
+                    </div>
+                    <p>Share with students or teachers to join</p>
+                </div>
+
+                <div class="detail-box">
+                    <small>ENROLLED STUDENTS</small>
+                    <strong id="detailStudentsText">40 Students</strong>
+                    <p>Active learners in batch</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STUDY MATERIALS -->
+        <section class="materials-section" id="materialsSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Classroom Study Materials</h2>
+                    <p>Upload lecture notes, lab manuals, and reference sheets for your classes.</p>
+                </div>
+
+                <button type="button" class="btn-primary" id="openUploadMaterialBtn">
+                    + Upload Material
+                </button>
+            </div>
+
+            <!-- Search Bar + Search Button between Heading & Table -->
+            <div class="classroom-toolbar table-search-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="materialSearch"
+                        placeholder="Search study materials, classrooms, or file types..."
+                        aria-label="Search study materials">
+                </div>
+                
+            </div>
+
+            <div class="materials-table-wrapper">
+                <table class="materials-table">
+                    <thead>
+                        <tr>
+                            <th>Resource Name</th>
+                            <th>Classroom</th>
+                            <th>Type</th>
+                            <th>Uploaded On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="materialsTableBody">
+                        <tr>
+                            <td>
+                                <div class="material-name">
+                                    <span class="file-icon pdf-icon">PDF</span>
+                                    <div>
+                                        <strong>Unit 2 - Java Arrays & Strings Notes</strong>
+                                        <small>2.4 MB · Lecture Slides</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Java Programming</td>
+                            <td><span class="file-type">PDF</span></td>
+                            <td>14-11-2026</td>
+                            <td>
+                                <div class="material-actions">
+                                    <button type="button" class="material-action">Preview</button>
+                                    <button type="button" class="material-delete-btn" aria-label="Delete material">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M10 11v6" />
+                                            <path d="M14 11v6" />
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                            <path d="M3 6h18" />
+                                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="material-name">
+                                    <span class="file-icon pdf-icon">PDF</span>
+                                    <div>
+                                        <strong>SQL Joins & Normalization Cheatsheet</strong>
+                                        <small>1.1 MB · Lab Reference</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Database Management</td>
+                            <td><span class="file-type">PDF</span></td>
+                            <td>16-11-2026</td>
+                            <td>
+                                <div class="material-actions">
+                                    <button type="button" class="material-action">Preview</button>
+                                    <button type="button" class="material-delete-btn" aria-label="Delete material">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M10 11v6" />
+                                            <path d="M14 11v6" />
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                            <path d="M3 6h18" />
+                                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- CREATE CLASSROOM MODAL -->
+    <div class="modal-overlay" id="createClassroomModal" hidden>
+        <div class="classroom-modal" role="dialog" aria-modal="true" aria-labelledby="createClassModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">NEW CLASSROOM</span>
+                    <h2 id="createClassModalTitle">Create a Classroom</h2>
+                    <p>Set up a new class and generate a shareable class code.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeCreateClassBtn" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="createClassroomForm">
+                <label for="className">Classroom Name</label>
+                <input type="text" id="className" placeholder="e.g. Operating Systems" required>
+
+                <div class="modal-row">
+                    <div>
+                        <label for="classSubject">Department / Subject</label>
+                        <input type="text" id="classSubject" placeholder="e.g. Computer Science" required>
+                    </div>
+
+                    <div>
+                        <label for="classSection">Section / Batch</label>
+                        <input type="text" id="classSection" placeholder="e.g. CSE - C" required>
+                    </div>
+                </div>
+
+                <label for="classDescription">Classroom Description</label>
+                <textarea id="classDescription" rows="3"
+                    placeholder="Briefly describe the syllabus and learning goals..."></textarea>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelCreateClassBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Create Classroom
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- JOIN CLASSROOM MODAL -->
+    <div class="modal-overlay" id="joinClassroomModal" hidden>
+        <div class="classroom-modal" role="dialog" aria-modal="true" aria-labelledby="joinClassModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">EXISTING CLASSROOM</span>
+                    <h2 id="joinClassModalTitle">Join a Classroom</h2>
+                    <p>Enter the class code to join an existing classroom.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeJoinClassBtn" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="joinClassroomForm">
+                <label for="joinClassCode">Class Code</label>
+                <input type="text" id="joinClassCode" placeholder="e.g. OS-614 or NET-730"
+                    style="text-transform: uppercase;" required>
+
+                <p class="modal-helper-note">
+                    Sample codes: <strong>OS-614</strong> (Operating Systems) or
+                    <strong>NET-730</strong> (Computer Networks), or enter any class code.
+                </p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelJoinClassBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Join Classroom
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- UPLOAD MATERIAL MODAL -->
+    <div class="modal-overlay" id="uploadMaterialModal" hidden>
+        <div class="classroom-modal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">COURSE RESOURCES</span>
+                    <h2 id="uploadModalTitle">Upload Study Material</h2>
+                    <p>Share lecture notes or lab sheets with a classroom.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeUploadMaterialBtn" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="uploadMaterialForm">
+                <label for="materialTitle">Material Title</label>
+                <input type="text" id="materialTitle" placeholder="e.g. Unit 3 - Exception Handling" required>
+
+                <label for="materialClassroom">Select Classroom</label>
+                <select id="materialClassroom" required>
+                    <option value="Java Programming">Java Programming</option>
+                    <option value="Database Management">Database Management</option>
+                    <option value="Web Development">Web Development</option>
+                </select>
+
+                <label for="materialFile">Attach File</label>
+                <input type="file" id="materialFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip">
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelUploadMaterialBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Upload Resource
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/classroom.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+
+</html>

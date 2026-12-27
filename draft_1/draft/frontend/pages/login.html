@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassIO - Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1><a href="index.html">Class<span class="logo-emphasis">IO</span></a></h1>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="login-btn">Home</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-wrapper">
+
+            <!-- Left Brand Panel -->
+            <div class="auth-side-banner">
+                <span class="hero-badge">STUDENT & TEACHER PORTAL</span>
+                <h2>Learn Better. Plan Smarter. Grow Together.</h2>
+                <p>
+                    Access your classrooms, track assignment deadlines, monitor attendance,
+                    and stay on top of your academic workload in one place.
+                </p>
+
+                <ul class="auth-feature-list">
+                    <li>✓ Instant Classroom & Material Access</li>
+                    <li>✓ Real-Time Assignment & Grade Tracking</li>
+                    <li>✓ Smart Workload & Learning Recovery Insights</li>
+                </ul>
+            </div>
+
+            <!-- Right Login Form Panel -->
+            <div class="auth-form-card">
+                <span class="section-tag">ACCOUNT ACCESS</span>
+                <h1>Welcome Back!</h1>
+                <p class="auth-subtitle">Login to continue learning with ClassIO.</p>
+
+                <form class="login-form" id="loginForm" novalidate>
+                    <label for="role">Login As:</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                    </select>
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                    <label for="password">Password:</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        
+                    </div>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    Don't have an account? <a href="register.html">Register Here</a>
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

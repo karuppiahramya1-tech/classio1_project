@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassIO - Assignments</title>
+    <link rel="stylesheet" href="../css/features.css">
+</head>
+
+<body>
+
+    <!-- Drawer Overlay & Slide-Out Sidebar -->
+    <div class="drawer-overlay" id="drawerBackdrop" hidden></div>
+
+    <aside class="nav-drawer" id="sandwichDrawer" aria-label="Navigation menu" aria-hidden="true">
+        <div class="drawer-header">
+            <a href="../pages/student-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu">×</button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-nav" aria-label="Primary navigation">
+                <p class="drawer-section-label">STUDENT SPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/student-dashboard.html">Dashboard</a></li>
+                    <li><a href="classroom.html">Classrooms</a></li>
+                    <li><a href="assignment.html" class="active">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="learning-recovery.html">Learning Recovery</a></li>
+                    <li><a href="workload.html">Workload</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">S</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Student</h4>
+                    <p id="drawerProfileRole">student@example.com</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="sandwichBtn"
+                    aria-label="Open menu" aria-controls="sandwichDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/student-dashboard.html" class="logo">
+                    Class<span>IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span id="profileInitial">S</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">S</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Student</h3>
+                                <p class="profile-role" id="profileRole">Role: Student</p>
+                                <p class="profile-email" id="profileEmail">student@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Assignments Content -->
+    <main class="student-assignments-main">
+
+        <!-- Clean Header Hero (No Search Inside) -->
+        <section class="assignments-hero">
+            <div class="assignments-hero-content">
+                <span class="section-eyebrow">COURSEWORK &amp; SUBMISSIONS</span>
+                <h1>My Assignments</h1>
+                <p>View assignments, check deadlines and track your submission status.</p>
+            </div>
+        </section>
+
+        <!-- Search Bar & Filter Outside Header -->
+        <div class="assignments-filter-bar">
+            <div class="assignments-search-group">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="assignmentSearch"
+                        placeholder="Search assignments by title, subject, or teacher..." autocomplete="off">
+                </div>
+            </div>
+
+            <select id="assignmentStatusFilter" class="toolbar-select" aria-label="Filter assignments">
+                <option value="all">All Sections</option>
+                <option value="pending">Pending Only</option>
+                <option value="submitted">Submitted Only</option>
+                <option value="evaluated">Evaluated Only</option>
+            </select>
+        </div>
+
+        <!-- Pending Assignments -->
+        <section class="assignments-group" data-section="pending">
+            <div class="assignments-group-header">
+                <h2>Pending Assignments</h2>
+                <span class="section-count-badge pending-badge" id="pendingSectionCount">2</span>
+            </div>
+            <div class="assignments-cards-grid" id="pendingAssignmentsGrid"></div>
+        </section>
+
+        <!-- Submitted Assignments -->
+        <section class="assignments-group" data-section="submitted">
+            <div class="assignments-group-header">
+                <h2>Submitted Assignments</h2>
+                <span class="section-count-badge submitted-badge" id="submittedSectionCount">1</span>
+            </div>
+            <div class="assignments-cards-grid" id="submittedAssignmentsGrid"></div>
+        </section>
+
+        <!-- Evaluated Assignments -->
+        <section class="assignments-group" data-section="evaluated">
+            <div class="assignments-group-header">
+                <h2>Evaluated Assignments</h2>
+                <span class="section-count-badge evaluated-badge" id="evaluatedSectionCount">1</span>
+            </div>
+            <div class="assignments-cards-grid" id="evaluatedAssignmentsGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- Submit Assignment Modal -->
+    <div class="drawer-overlay assignment-modal-backdrop" id="submitModalBackdrop" hidden>
+        <div class="assignment-modal-card" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+            <div class="assignment-modal-header">
+                <h3 id="submitModalTitle">Submit Assignment</h3>
+                <button type="button" class="assignment-modal-close" id="closeSubmitModalBtn" aria-label="Close">×</button>
+            </div>
+
+            <form id="submitAssignmentForm">
+                <input type="hidden" id="modalAssignmentId">
+                <p id="modalAssignmentMeta" class="assignment-modal-meta"></p>
+
+                <label for="submissionLink">Submission Link (GitHub / Google Drive)</label>
+                <input type="url" id="submissionLink" placeholder="https://drive.google.com/..." required>
+
+                <label for="submissionNotes">Notes for Teacher (Optional)</label>
+                <textarea id="submissionNotes" placeholder="Add any notes about your submission..."></textarea>
+
+                <div class="assignment-modal-actions">
+                    <button type="button" class="section-outline-btn" id="cancelSubmitBtn">Cancel</button>
+                    <button type="submit">Confirm Submission</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Achieve More.</p>
+    </footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/assignment.js"></script>
+</body>
+
+</html>

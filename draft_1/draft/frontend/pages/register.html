@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassIO - Register</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1><a href="index.html">Class<span class="logo-emphasis">IO</span></a></h1>
+
+            <div class="nav-buttons">
+                <a href="index.html" class="login-btn">Home</a>
+                <a href="login.html" class="register-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-wrapper">
+
+            <!-- Left Brand Panel -->
+            <div class="auth-side-banner">
+                <span class="hero-badge">JOIN CLASSIO TODAY</span>
+                <h2>Learn Better. Plan Smarter. Grow Together.</h2>
+                <p>
+                    Create your student or teacher account to organize classrooms,
+                    submit assignments, track attendance, and close learning gaps.
+                </p>
+
+                <ul class="auth-feature-list">
+                    <li>✓ Quick Classroom Creation &amp; Invite Codes</li>
+                    <li>✓ Seamless Assignment &amp; Feedback Workflow</li>
+                    <li>✓ Personalized Workload &amp; Recovery Tracking</li>
+                </ul>
+            </div>
+
+            <!-- Right Registration Form Panel -->
+            <div class="auth-form-card">
+                <span class="section-tag">NEW ACCOUNT</span>
+                <h1>Create Your Account</h1>
+                <p class="auth-subtitle">Join ClassIO and manage your learning activities.</p>
+
+                <form id="registerForm" novalidate>
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                    <label for="password">Password:</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="password" name="password" placeholder="Create a password" autocomplete="new-password" required>
+                        
+                    </div>
+
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="confirmPassword" name="confirm-password" placeholder="Re-enter your password" autocomplete="new-password" required>
+                       
+                    </div>
+
+                    <fieldset>
+                        <legend>Register As:</legend>
+
+                        <input type="radio" id="student" name="role" value="student" required>
+                        <label for="student">Student</label>
+
+                        <input type="radio" id="teacher" name="role" value="teacher">
+                        <label for="teacher">Teacher</label>
+                    </fieldset>
+
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <p class="auth-switch-text">
+                    Already have an account? <a href="login.html">Login Here</a>
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

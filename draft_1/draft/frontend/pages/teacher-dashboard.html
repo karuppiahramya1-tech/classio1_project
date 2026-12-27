@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassIO - Teacher Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button type="button" class="sandwich-btn" id="sandwichBtn"
+                aria-label="Open menu" aria-controls="sandwichDrawer" aria-expanded="false">
+                <span class="sandwich-line"></span>
+                <span class="sandwich-line"></span>
+                <span class="sandwich-line"></span>
+            </button>
+
+            <a href="teacher-dashboard.html" class="logo">Class<span class="logo-emphasis">IO</span></a>
+
+            <div class="topbar-actions">
+                <div class="class-action-container">
+                    <button type="button" class="add-class-btn" id="addClassBtn"
+                        aria-label="Classroom options" aria-controls="classActionDropdown"
+                        aria-expanded="false">+</button>
+
+                    <div class="class-action-dropdown" id="classActionDropdown" hidden>
+                        <button type="button" id="createClassBtn">
+                            <span>＋</span> Create Class
+                        </button>
+                        <button type="button" id="joinClassBtn">
+                            <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right preview-icon"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span> Join Class
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown"
+                        aria-expanded="false">
+                        <span class="profile-avatar-small" id="profileInitial">
+                            <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user preview-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                        </span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge"></div>
+                            <div class="profile-meta">
+                                <h3 id="profileName"></h3>
+                                <p id="profileRole"></p>
+                                <p id="profileEmail"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="sandwich-drawer" id="sandwichDrawer"
+        aria-label="Navigation menu" aria-hidden="true">
+
+        <div class="drawer-header">
+            <a href="teacher-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="drawerCloseBtn"
+                aria-label="Close menu">×</button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-nav" aria-label="Primary navigation">
+                <p class="drawer-section-label">TEACHING SPACE</p>
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="teacher-dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="../teacher/classrooms.html">Classrooms</a></li>
+                    <li><a href="../teacher/assignments.html">Assignments</a></li>
+                    <li><a href="../teacher/attendance.html">Attendance</a></li>
+                    <li><a href="../teacher/knowledge-gap-map.html">Knowledge Gap Map</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial"></div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName"></h4>
+                    <p id="drawerProfileRole"></p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out preview-icon"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></span> Logout
+            </button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <p class="welcome-label">TEACHER DASHBOARD</p>
+                <h1 id="welcomeHeading">Welcome!</h1>
+                <p class="subtitle">
+                    Manage your classrooms, track student progress and make learning more effective.
+                </p>
+            </div>
+        </section>
+
+        <div class="dashboard-toolbar">
+            <div class="search-bar-wrap">
+                <label for="dashboardSearch" class="sr-only">Search dashboard</label>
+                <input type="search" id="dashboardSearch" class="search-input"
+                    placeholder="Search classrooms, assignments or activities..."
+                    autocomplete="off">
+                <button type="button" id="clearSearchBtn"
+                    class="clear-search-btn" aria-label="Clear search" hidden>×</button>
+            </div>
+            <p id="searchStatus" class="search-status" aria-live="polite"></p>
+        </div>
+
+        <section class="dashboard-section" aria-labelledby="statsHeading">
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR OVERVIEW</p>
+                    <h2 id="statsHeading">Overall summary</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card stat-blue searchable" data-search="classrooms total classes">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-school preview-icon"><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M18 4.933V21"/><path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6"/><path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11"/><path d="M6 4.933V21"/><circle cx="12" cy="9" r="2"/></svg></div>
+                    <p>My Classrooms</p>
+                    <h3 id="totalClassrooms">—</h3>
+                    <span>Active classrooms</span>
+                </article>
+
+                <article class="stat-card stat-purple searchable" data-search="pending evaluations assignments submissions">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-pen preview-icon"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg></div>
+                    <p>Pending Evaluations</p>
+                    <h3 id="pendingEvaluations">—</h3>
+                    <span>Need your attention</span>
+                </article>
+
+                <article class="stat-card stat-teal searchable" data-search="students total enrolled learners">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round preview-icon"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></div>
+                    <p>Total Students</p>
+                    <h3 id="totalStudents">—</h3>
+                    <span>Across all classrooms</span>
+                </article>
+
+                <article class="stat-card stat-orange searchable" data-search="attendance average present absent">
+                    <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-check-big preview-icon"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></svg></div>
+                    <p>Average Attendance</p>
+                    <h3 id="averageAttendance">—</h3>
+                    <span>Across all classrooms</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="overviewHeading">
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">CLASSROOM ACTIVITY</p>
+                    <h2 id="overviewHeading">Your Teaching Overview</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="dashboard-card classrooms-card searchable"
+                    data-search="classrooms subjects students">
+                    <div class="card-heading">
+                        <div>
+                            <h3>My Classrooms</h3>
+                            <p>Your active learning spaces</p>
+                        </div>
+                        <a href="../teacher/classrooms.html" class="view-link">View All</a>
+                    </div>
+                    <div class="classroom-list" id="dashboardClassroomList">
+                        <p class="loading-message">Loading classrooms...</p>
+                    </div>
+                </article>
+
+                <article class="dashboard-card assignment-card searchable"
+                    data-search="assignments evaluated pending submissions progress">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Assignment Overview</h3>
+                            <p>Student submission progress</p>
+                        </div>
+                        <a href="../teacher/assignments.html" class="view-link">View All</a>
+                    </div>
+
+                    <div class="assignment-progress">
+                        <div class="progress-circle" id="assignmentProgressCircle">
+                            <span id="assignmentProgress">—</span>
+                        </div>
+                        <div>
+                            <h4 id="evaluatedAssignments">—</h4>
+                            <p>Assignments evaluated</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-details">
+                        <div><span>Evaluated</span><strong id="evaluatedCount">—</strong></div>
+                        <div><span>Pending</span><strong id="pendingCount">—</strong></div>
+                    </div>
+
+                    <a href="../teacher/assignments.html" class="card-action">
+                        Review Assignments
+                    </a>
+                </article>
+
+                <article class="dashboard-card attendance-card searchable"
+                    data-search="attendance present absent percentage students">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Overall classroom attendance</p>
+                        </div>
+                        <a href="../teacher/attendance.html" class="view-link">View All</a>
+                    </div>
+
+                    <div class="attendance-content">
+                        <div class="attendance-chart" id="attendanceChart">
+                            <span id="attendancePercentage">—<small>Present</small></span>
+                        </div>
+                        <div class="attendance-legend">
+                            <p><i class="legend-dot present-dot"></i> Present
+                                <strong id="presentPercentage">—</strong>
+                            </p>
+                            <p><i class="legend-dot absent-dot"></i> Absent
+                                <strong id="absentPercentage">—</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="../teacher/attendance.html" class="card-action">
+                        Manage Attendance
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="activityHeading">
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">MORE INSIGHTS</p>
+                    <h2 id="activityHeading">Additional Insights</h2>
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                <article class="dashboard-card knowledge-card searchable"
+                    data-search="knowledge gap map difficult topics student understanding learning progress">
+                    <div class="knowledge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open preview-icon"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></div>
+                    <div>
+                        <p class="section-eyebrow">CLASSIO SMART FEATURE</p>
+                        <h3>Classroom Knowledge Gap Map</h3>
+                        <p>
+                            Discover topics students find difficult and identify
+                            where additional support is needed.
+                        </p>
+                        <a href="../teacher/knowledge-gap-map.html" class="card-action">
+                            Explore Knowledge Gap Map
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dashboard-card recent-card searchable"
+                    data-search="recent activity classroom assignment student updates">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Latest classroom updates</p>
+                        </div>
+                    </div>
+                    <div class="activity-list" id="recentActivityList">
+                        <p class="loading-message">Loading recent activity...</p>
+                    </div>
+                </article>
+
+                <article class="dashboard-card quick-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Common teaching tasks</p>
+                        </div>
+                    </div>
+                    <a href="../teacher/assignments.html" class="quick-action">
+                        <span>＋</span> Create Assignment <span class="quick-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                    <a href="../teacher/attendance.html" class="quick-action">
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-check-big preview-icon"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></svg></span> Mark Attendance <span class="quick-arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right preview-icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <p id="emptySearchMessage" class="empty-state" hidden>
+            No matching dashboard content found. Try another search.
+        </p>
+    </main>
+
+    <footer class="site-footer">
+        <p>ClassIO.Learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/teacher.js"></script>
+</body>
+</html>

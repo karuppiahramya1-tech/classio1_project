@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Assignments - ClassIO</title>
+    <link rel="stylesheet" href="../css/teacher-features.css">
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+    <aside class="nav-drawer" id="navDrawer" aria-label="Navigation menu" aria-hidden="true">
+
+        <div class="drawer-header">
+            <a href="../pages/teacher-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="closeNavBtn" aria-label="Close menu">
+                ×
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-nav" aria-label="Primary navigation">
+                <p class="drawer-section-label">TEACHING SPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/teacher-dashboard.html">Dashboard</a></li>
+                    <li><a href="classrooms.html">Classrooms</a></li>
+                    <li><a href="assignments.html" class="active">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="knowledge-gap-map.html">Knowledge Gap Map</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">R</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Ramya</h4>
+                    <p id="drawerProfileRole">Teacher</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="menuToggleBtn"
+                    aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/teacher-dashboard.html" class="logo">
+                    Class<span>IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="plus-menu-container">
+                    <button type="button" class="add-class-btn" id="plusMenuBtn"
+                        aria-label="Quick actions" aria-controls="plusDropdown"
+                        aria-expanded="false" title="Quick Actions">
+                        +
+                    </button>
+
+                    <div class="plus-dropdown" id="plusDropdown" hidden>
+                        <button type="button" class="plus-dropdown-item" id="menuNewAssignmentBtn">
+                            <strong>New Assignment</strong>
+                            <span>Publish coursework or a lab task to a class</span>
+                        </button>
+                        <a href="classrooms.html" class="plus-dropdown-item">
+                            <strong>Manage Classrooms</strong>
+                            <span>Create or join a classroom</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span id="profileInitial">R</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">R</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Ramya</h3>
+                                <p class="profile-role" id="profileRole">Teacher</p>
+                                <p class="profile-email" id="profileEmail">teacher@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="feature-main assignment-page">
+
+        <!-- HERO SECTION -->
+        <section class="feature-hero classroom-hero">
+
+            <div class="classroom-hero-content">
+                <h1>Assignment Management</h1>
+                <p>
+                    Create coursework, set deadlines, track student submission progress,
+                    and evaluate uploaded solutions across your classrooms.
+                </p>
+            </div>
+
+            <div class="classroom-hero-decoration">
+                <div class="hero-decoration-card">
+                    <span class="decoration-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                    </span>
+                    <strong>Assign. Track. Grade.</strong>
+                    <p>Monitor deadlines and review student submissions effortlessly.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PUBLISHED ASSIGNMENTS -->
+        <section class="classroom-section" id="publishedAssignments">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Published Assignments</h2>
+                    <p>Manage active coursework and inspect student submission progress.</p>
+                </div>
+
+                <button type="button" class="btn-primary" id="openNewAssignmentBtn">
+                    + New Assignment
+                </button>
+            </div>
+
+            <div class="assignment-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="assignmentSearch"
+                        placeholder="Search assignments or classrooms..."
+                        aria-label="Search assignments or classrooms">
+                </div>
+            </div>
+
+            <div class="classroom-grid" id="assignmentGrid">
+
+                <article class="classroom-card assignment-item-card"
+                    data-title="inheritance"
+                    data-classroom="Java Programming">
+
+                    <div class="classroom-card-top java-theme">
+                        <span class="classroom-subject-tag">JAVA PROGRAMMING</span>
+                        <span class="classroom-card-icon">J</span>
+                    </div>
+
+                    <div class="classroom-card-body">
+                        <div class="classroom-card-title">
+                            <div>
+                                <h3>inheritance</h3>
+                                <p>ooopspp</p>
+                            </div>
+                            <button type="button" class="card-menu-btn" aria-label="Delete inheritance">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="classroom-meta">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                    <line x1="16" x2="16" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="2" y2="6" />
+                                    <line x1="3" x2="21" y1="10" y2="10" />
+                                </svg>
+                                Due: 26 Dec 2026
+                            </span>
+                            <span>50 Marks</span>
+                        </div>
+
+                        <div class="classroom-code">
+                            <div>
+                                <small>SUBMISSIONS</small>
+                                <strong>0 / 40 Students</strong>
+                            </div>
+                            <span class="status-pill published-pill">Published</span>
+                        </div>
+
+                        <a href="#submissionRecords" class="classroom-view-link view-submissions-link"
+                            data-assignment="inheritance">
+                            View Submissions
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="classroom-card assignment-item-card"
+                    data-title="Java Arrays Assignment"
+                    data-classroom="Java Programming">
+
+                    <div class="classroom-card-top java-theme">
+                        <span class="classroom-subject-tag">JAVA PROGRAMMING</span>
+                        <span class="classroom-card-icon">J</span>
+                    </div>
+
+                    <div class="classroom-card-body">
+                        <div class="classroom-card-title">
+                            <div>
+                                <h3>Java Arrays Assignment</h3>
+                                <p>Implement 1D and 2D array operations and sorting algorithms in Java.</p>
+                            </div>
+                            <button type="button" class="card-menu-btn" aria-label="Delete Java Arrays Assignment">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="classroom-meta">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                    <line x1="16" x2="16" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="2" y2="6" />
+                                    <line x1="3" x2="21" y1="10" y2="10" />
+                                </svg>
+                                Due: 24 Nov 2026
+                            </span>
+                            <span>100 Marks</span>
+                        </div>
+
+                        <div class="classroom-code">
+                            <div>
+                                <small>SUBMISSIONS</small>
+                                <strong>32 / 40 Students</strong>
+                            </div>
+                            <span class="status-pill published-pill">Published</span>
+                        </div>
+
+                        <a href="#submissionRecords" class="classroom-view-link view-submissions-link"
+                            data-assignment="Java Arrays Assignment">
+                            View Submissions
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="classroom-card assignment-item-card"
+                    data-title="SQL Queries Assignment"
+                    data-classroom="Database Management">
+
+                    <div class="classroom-card-top database-theme">
+                        <span class="classroom-subject-tag">DATABASE MANAGEMENT</span>
+                        <span class="classroom-card-icon">D</span>
+                    </div>
+
+                    <div class="classroom-card-body">
+                        <div class="classroom-card-title">
+                            <div>
+                                <h3>SQL Queries Assignment</h3>
+                                <p>Write complex JOIN, GROUP BY, and subquery statements on normalized schemas.</p>
+                            </div>
+                            <button type="button" class="card-menu-btn" aria-label="Delete SQL Queries Assignment">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 11v6" />
+                                    <path d="M14 11v6" />
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                    <path d="M3 6h18" />
+                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="classroom-meta">
+                            <span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                    <line x1="16" x2="16" y1="2" y2="6" />
+                                    <line x1="8" x2="8" y1="2" y2="6" />
+                                    <line x1="3" x2="21" y1="10" y2="10" />
+                                </svg>
+                                Due: 26 Nov 2026
+                            </span>
+                            <span>50 Marks</span>
+                        </div>
+
+                        <div class="classroom-code">
+                            <div>
+                                <small>SUBMISSIONS</small>
+                                <strong>25 / 35 Students</strong>
+                            </div>
+                            <span class="status-pill published-pill">Published</span>
+                        </div>
+
+                        <a href="#submissionRecords" class="classroom-view-link view-submissions-link"
+                            data-assignment="SQL Queries Assignment">
+                            View Submissions
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="classroom-empty-state" id="assignmentEmptyState" hidden>
+                No assignments match your search.
+            </p>
+
+        </section>
+
+        <!-- STUDENT SUBMISSION RECORDS -->
+        <section class="materials-section" id="submissionRecords">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student Submission Records</h2>
+                    <p>Review uploaded student work, assign marks, and provide feedback.</p>
+                </div>
+            </div>
+
+            <!-- Search Bar + Search Button between Heading & Table -->
+            <div class="classroom-toolbar table-search-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="submissionSearch"
+                        placeholder="Search student name, roll number, assignment, or status..."
+                        aria-label="Search student submission records">
+                </div>
+                
+            </div>
+
+            <div class="materials-table-wrapper">
+                <table class="materials-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Assignment</th>
+                            <th>Classroom</th>
+                            <th>Submitted On</th>
+                            <th>Status</th>
+                            <th>Marks</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="submissionsTableBody">
+                        <tr>
+                            <td>
+                                <div class="material-name">
+                                    <div>
+                                        <strong>Aarav Sharma</strong>
+                                        <small>22CSE014</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Java Arrays Assignment</td>
+                            <td>Java Programming</td>
+                            <td>22-11-2026</td>
+                            <td><span class="status-pill evaluated-pill">Evaluated</span></td>
+                            <td class="marks-cell"><strong>92 / 100</strong></td>
+                            <td>
+                                <button type="button" class="material-action evaluate-btn"
+                                    data-student="Aarav Sharma"
+                                    data-assignment="Java Arrays Assignment"
+                                    data-max="100"
+                                    data-marks="92">
+                                    Edit Grade
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="material-name">
+                                    <div>
+                                        <strong>Priya Nair</strong>
+                                        <small>22CSE029</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Java Arrays Assignment</td>
+                            <td>Java Programming</td>
+                            <td>23-11-2026</td>
+                            <td><span class="status-pill pending-pill">Pending Review</span></td>
+                            <td class="marks-cell">—</td>
+                            <td>
+                                <button type="button" class="material-action evaluate-btn"
+                                    data-student="Priya Nair"
+                                    data-assignment="Java Arrays Assignment"
+                                    data-max="100"
+                                    data-marks="">
+                                    Evaluate
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="material-name">
+                                    <div>
+                                        <strong>Rohan Verma</strong>
+                                        <small>22CSE041</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>SQL Queries Assignment</td>
+                            <td>Database Management</td>
+                            <td>25-11-2026</td>
+                            <td><span class="status-pill pending-pill">Pending Review</span></td>
+                            <td class="marks-cell">—</td>
+                            <td>
+                                <button type="button" class="material-action evaluate-btn"
+                                    data-student="Rohan Verma"
+                                    data-assignment="SQL Queries Assignment"
+                                    data-max="50"
+                                    data-marks="">
+                                    Evaluate
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- NEW ASSIGNMENT MODAL -->
+    <div class="modal-overlay" id="newAssignmentModal" hidden>
+        <div class="classroom-modal" role="dialog" aria-modal="true" aria-labelledby="newAssignmentModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">COURSEWORK</span>
+                    <h2 id="newAssignmentModalTitle">Create New Assignment</h2>
+                    <p>Publish a new assignment with deadline and maximum marks.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeNewAssignmentBtn" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="newAssignmentForm">
+                <label for="assignmentTitle">Assignment Title</label>
+                <input type="text" id="assignmentTitle" placeholder="e.g. Exception Handling Lab" required>
+
+                <label for="assignmentClassroom">Select Classroom</label>
+                <select id="assignmentClassroom" required>
+                    <option value="Java Programming">Java Programming</option>
+                    <option value="Database Management">Database Management</option>
+                    <option value="Web Development">Web Development</option>
+                </select>
+
+                <div class="modal-row">
+                    <div>
+                        <label for="assignmentDueDate">Due Date</label>
+                        <input type="date" id="assignmentDueDate" required>
+                    </div>
+
+                    <div>
+                        <label for="assignmentMarks">Max Marks</label>
+                        <input type="number" id="assignmentMarks" min="1" max="500" value="50" required>
+                    </div>
+                </div>
+
+                <label for="assignmentDesc">Instructions</label>
+                <textarea id="assignmentDesc" rows="3"
+                    placeholder="Describe deliverables and submission guidelines..."></textarea>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelNewAssignmentBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Publish Assignment
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- EVALUATE SUBMISSION MODAL -->
+    <div class="modal-overlay" id="evaluateModal" hidden>
+        <div class="classroom-modal" role="dialog" aria-modal="true" aria-labelledby="evaluateModalTitle">
+
+            <div class="modal-heading">
+                <div>
+                    <span class="section-eyebrow">GRADING</span>
+                    <h2 id="evaluateModalTitle">Evaluate Submission</h2>
+                    <p id="evaluateModalSubtitle">Assign marks and feedback for the student.</p>
+                </div>
+
+                <button type="button" class="modal-close-btn" id="closeEvaluateModalBtn" aria-label="Close modal">
+                    ×
+                </button>
+            </div>
+
+            <form id="evaluateForm">
+                <label for="evalMarksInput">Marks Awarded (<span id="evalMaxLabel">100</span> max)</label>
+                <input type="number" id="evalMarksInput" min="0" max="100" required>
+
+                <label for="evalFeedbackInput">Teacher Feedback</label>
+                <textarea id="evalFeedbackInput" rows="3"
+                    placeholder="Write constructive feedback for the student..."></textarea>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEvaluateModalBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Save Grade
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/assignment.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

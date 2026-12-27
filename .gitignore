@@ -1,0 +1,31 @@
+@'
+# Local uploads & backups
+uploads/
+**/uploads/
+backup_java_*/
+*.zip
+*.log
+
+# Java / Maven build output
+target/
+**/target/
+*.class
+
+# Secrets & local backend config
+**/application.properties
+**/application-local.properties
+!**/application.properties.example
+*.env
+
+# IDE & editor files
+.vscode/
+**/.vscode/
+.idea/
+**/.idea/
+*.iml
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+'@ | Set-Content -Path .gitignore -Encoding ascii

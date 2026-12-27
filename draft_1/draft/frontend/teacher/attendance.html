@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Attendance - ClassIO</title>
+    <link rel="stylesheet" href="../css/teacher-features.css">
+</head>
+
+<body>
+
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+    <aside class="nav-drawer" id="navDrawer" aria-label="Navigation menu" aria-hidden="true">
+
+        <div class="drawer-header">
+            <a href="../pages/teacher-dashboard.html" class="drawer-brand">
+                Class<span>IO</span>
+            </a>
+            <button type="button" class="drawer-close-btn" id="closeNavBtn" aria-label="Close menu">
+                ×
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <nav class="drawer-nav" aria-label="Primary navigation">
+                <p class="drawer-section-label">TEACHING SPACE</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/teacher-dashboard.html">Dashboard</a></li>
+                    <li><a href="classrooms.html">Classrooms</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="attendance.html" class="active">Attendance</a></li>
+                    <li><a href="knowledge-gap-map.html">Knowledge Gap Map</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerProfileInitial">R</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerProfileName">Ramya</h4>
+                    <p id="drawerProfileRole">Teacher</p>
+                </div>
+            </div>
+
+            <button type="button" class="drawer-logout-btn" id="logoutBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                </svg>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <div class="topbar-left">
+                <button type="button" class="hamburger-btn" id="menuToggleBtn"
+                    aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false">
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+
+                <a href="../pages/teacher-dashboard.html" class="logo">
+                    Class<span>IO</span>
+                </a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="plus-menu-container">
+                    <button type="button" class="add-class-btn" id="plusMenuBtn"
+                        aria-label="Quick actions" aria-controls="plusDropdown"
+                        aria-expanded="false" title="Quick Actions">
+                        +
+                    </button>
+
+                    <div class="plus-dropdown" id="plusDropdown" hidden>
+                        <a href="classrooms.html" class="plus-dropdown-item">
+                            <strong>Manage Classrooms</strong>
+                            <span>Create or join a classroom</span>
+                        </a>
+                        <a href="assignments.html" class="plus-dropdown-item">
+                            <strong>Publish Assignment</strong>
+                            <span>Create coursework and track submissions</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-container">
+                    <button type="button" class="profile-btn" id="profileBtn"
+                        aria-label="Open profile" aria-controls="profileDropdown" aria-expanded="false">
+                        <span id="profileInitial">R</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="profileAvatarLarge">R</div>
+                            <div class="profile-meta">
+                                <h3 id="profileName">Ramya</h3>
+                                <p class="profile-role" id="profileRole">Teacher</p>
+                                <p class="profile-email" id="profileEmail">teacher@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="feature-main classroom-page">
+
+        <!-- HERO SECTION -->
+        <section class="feature-hero classroom-hero">
+
+            <div class="classroom-hero-content">
+                <h1>Attendance Management</h1>
+                <p>
+                    Record daily student attendance, monitor classroom participation,
+                    and track cumulative attendance percentages across your batches.
+                </p>
+            </div>
+
+            <div class="classroom-hero-decoration">
+                <div class="hero-decoration-card">
+                    <span class="decoration-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4" />
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                    </span>
+                    <strong>Record. Monitor. Analyze.</strong>
+                    <p>Keep accurate daily registers and spot low attendance early.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SELECT CLASSROOM & DATE -->
+        <section class="classroom-section" id="selectAttendanceSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Select Classroom &amp; Date</h2>
+                    <p>Choose a classroom and session date to load or update the attendance register.</p>
+                </div>
+            </div>
+
+            <form class="attendance-filter-form" id="loadAttendanceForm">
+                <div>
+                    <label for="classroomSelect">Classroom</label>
+                    <select id="classroomSelect" required>
+                        <option value="Java Programming">Java Programming</option>
+                        <option value="Database Management">Database Management</option>
+                        <option value="Web Development">Web Development</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="attendanceDate">Session Date</label>
+                    <input type="date" id="attendanceDate" required>
+                </div>
+
+                <div class="attendance-filter-action">
+                    <button type="submit" class="btn-primary" id="loadStudentsBtn">
+                        Load Students
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+        <!-- CLASSROOM ATTENDANCE SUMMARY -->
+        <section class="attendance-summary" id="attendanceSummarySection">
+
+            <h2>Classroom Attendance Summary</h2>
+
+            <div class="attendance-card">
+                <h3>Total Students</h3>
+                <p id="summaryTotal">5</p>
+            </div>
+
+            <div class="attendance-card">
+                <h3>Present Students</h3>
+                <p id="summaryPresent">4</p>
+            </div>
+
+            <div class="attendance-card">
+                <h3>Absent Students</h3>
+                <p id="summaryAbsent">1</p>
+            </div>
+
+            <div class="attendance-card">
+                <h3>Attendance Percentage</h3>
+                <p id="summaryPercentage">80.0%</p>
+            </div>
+
+        </section>
+
+        <!-- MARK STUDENT ATTENDANCE -->
+        <section class="materials-section" id="markAttendanceSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Mark Student Attendance</h2>
+                    <p id="activeSessionLabel">Java Programming · Session Register</p>
+                </div>
+
+                <div class="section-heading-actions">
+                    <button type="button" class="btn-secondary" id="markAllPresentBtn">
+                        Mark All Present
+                    </button>
+                    <button type="button" class="btn-primary" id="saveAttendanceBtn">
+                        Save Attendance
+                    </button>
+                </div>
+            </div>
+
+            <div class="classroom-toolbar table-search-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="markAttendanceSearch"
+                        placeholder="Search student ID, name, or status..."
+                        aria-label="Search students in register">
+                </div>
+                <button type="button" class="search-table-btn" id="markAttendanceSearchBtn">
+                    Search
+                </button>
+            </div>
+
+            <div class="materials-table-wrapper">
+                <table class="materials-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="markAttendanceTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- STUDENT-WISE ATTENDANCE RECORDS -->
+        <section class="materials-section" id="studentAttendanceRecords">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student-wise Attendance Records</h2>
+                    <p id="recordsSubtitle">Cumulative attendance breakdown for Java Programming.</p>
+                </div>
+            </div>
+
+            <div class="classroom-toolbar table-search-toolbar">
+                <div class="classroom-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="recordSearch"
+                        placeholder="Search student ID, name, or attendance standing..."
+                        aria-label="Search student-wise attendance records">
+                </div>
+                <button type="button" class="search-table-btn" id="recordSearchBtn">
+                    Search
+                </button>
+            </div>
+
+            <div class="materials-table-wrapper">
+                <table class="materials-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Total Classes</th>
+                            <th>Attended</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                            <th>Standing</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceRecordsTableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Grow Together.</p>
+    </footer>
+
+    <script src="../js/attendance.js"></script>
+    <script src="../js/auth.js"></script>
+
+</body>
+
+</html>

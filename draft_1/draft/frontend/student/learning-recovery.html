@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Recovery - ClassIO</title>
+    <link rel="stylesheet" href="../css/features.css">
+</head>
+<body>
+    <!-- Sticky Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <button
+                    type="button"
+                    class="hamburger-btn"
+                    id="hamburgerBtn"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navDrawer"
+                >
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                    <span class="sandwich-line"></span>
+                </button>
+                <a href="../pages/student-dashboard.html" class="logo">Class<span>IO</span></a>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="profile-container">
+                    <button
+                        type="button"
+                        class="profile-btn"
+                        id="profileBtn"
+                        aria-label="Open profile menu"
+                        aria-expanded="false"
+                        aria-controls="profileDropdown"
+                    >
+                        <span class="profile-avatar-small" id="topbarAvatar">S</span>
+                    </button>
+
+                    <div class="profile-dropdown" id="profileDropdown" hidden>
+                        <div class="profile-dropdown-info">
+                            <div class="profile-avatar" id="dropdownAvatar">S</div>
+                            <div class="profile-meta">
+                                <h3 id="dropdownName">Student</h3>
+                                <p class="profile-role" id="dropdownRole">Student Account</p>
+                                <p class="profile-email" id="dropdownEmail">student@classio.learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Out Sidebar Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="sandwich-drawer" id="navDrawer" aria-label="Student navigation">
+        <div class="drawer-header">
+            <a href="../pages/student-dashboard.html" class="drawer-brand">Class<span>IO</span></a>
+            <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <div class="drawer-body">
+            <div>
+                <p class="drawer-section-label">Student Workspace</p>
+                <ul class="nav-list">
+                    <li><a href="../pages/index.html">Home</a></li>
+                    <li><a href="../pages/student-dashboard.html">Dashboard</a></li>
+                    <li><a href="classroom.html">Classrooms</a></li>
+                    <li><a href="assignment.html">Assignments</a></li>
+                    <li><a href="attendance.html">Attendance</a></li>
+                    <li><a href="learning-recovery.html" class="active" aria-current="page">Learning Recovery</a></li>
+                    <li><a href="workload.html">Workload</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-profile">
+                <div class="drawer-profile-avatar" id="drawerAvatar">S</div>
+                <div class="drawer-profile-info">
+                    <h4 id="drawerName">Student</h4>
+                    <p id="drawerEmail">student@classio.learning</p>
+                </div>
+            </div>
+            <button type="button" class="drawer-logout-btn" id="drawerLogoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Learning Recovery Content -->
+    <main class="student-recovery-main">
+        <!-- Hero Banner -->
+        <section class="recovery-hero">
+            <div class="hero-split">
+                <div>
+                    <span class="hero-badge">Personalized Recovery Plan</span>
+                    <h1>Learning Recovery</h1>
+                    <p>
+                        Pick a topic below, follow the guided 4-step path (Revise, Learn, Practice, Retest),
+                        and build your score from real quiz attempts synced live to your teacher.
+                    </p>
+                    <div class="hero-action-group">
+                        <button type="button" class="btn-primary" id="heroStartBtn">Start Priority Topic</button>
+                        <button type="button" class="btn-secondary" id="heroRetestBtn">Take Quick Retest</button>
+                    </div>
+                </div>
+
+                <div class="hero-stat-box">
+                    <span class="threshold-label">Recovery Readiness</span>
+                    <strong class="threshold-value" id="readinessScoreValue">—</strong>
+                    <span class="threshold-status is-warning" id="readinessStatusBadge">No Attempts Yet</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Smart Alert Strip -->
+        <section class="smart-alert-strip is-info" id="recoveryAlertStrip" aria-live="polite">
+            <div class="smart-alert-content">
+                <span class="smart-alert-badge" id="recoveryAlertBadge">Ready</span>
+                <p id="recoveryAlertText">No quiz attempts recorded yet. Pick a topic below to take Set A or Set B and compute your percentage.</p>
+            </div>
+            <a href="#recoveryPathSection" class="smart-alert-link" id="recoveryAlertLink">Open 4-Step Path &rarr;</a>
+        </section>
+
+        <!-- Weak Topics Section -->
+        <section class="weak-topics" id="weakTopicsSection">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">Focus Areas</span>
+                    <h2>Topics That Need Improvement</h2>
+                    <p>Click any topic to load its personalized 4-step recovery path below.</p>
+                </div>
+                <span class="section-meta" id="weakTopicsMeta">5 topics tracked</span>
+            </div>
+
+            <div class="weak-topics-grid" id="weakTopicsGrid"></div>
+            <div class="empty-state" id="weakTopicsEmpty" hidden>
+                No topics available right now.
+            </div>
+        </section>
+
+        <!-- Recommended 4-Step Recovery Path -->
+        <section class="recommended-path" id="recoveryPathSection">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">Recommended Path</span>
+                    <h2 id="pathSectionHeading">4-Step Recovery Roadmap</h2>
+                    <p id="pathTopicLabel">Select a topic to view its 4-step recovery path.</p>
+                </div>
+                <span class="section-meta" id="pathProgressMeta">0 / 4 steps done</span>
+            </div>
+
+            <div class="topic-switcher-bar" id="pathTopicSwitcher" role="tablist" aria-label="Select topic roadmap"></div>
+            <ol class="path-timeline" id="pathTimeline"></ol>
+        </section>
+
+        <!-- Practice Activities Section (Cards + Synced Tracker Table) -->
+        <section class="practice-activities" id="practiceSection">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-tag">Hands-On Practice</span>
+                    <h2>Practice Activities</h2>
+                    <p>Solve Set A (Practice), Set B (Retest), or Mixed quizzes to record your score and move each activity to Completed.</p>
+                </div>
+
+                <div class="filter-group" id="practiceFilterGroup" role="group" aria-label="Filter practice activities">
+                    <button type="button" class="filter-chip active" data-practice-filter="all">All</button>
+                    <button type="button" class="filter-chip" data-practice-filter="In Progress">In Progress</button>
+                    <button type="button" class="filter-chip" data-practice-filter="Pending">Pending</button>
+                    <button type="button" class="filter-chip" data-practice-filter="Completed">Completed</button>
+                </div>
+            </div>
+
+            <div class="practice-grid" id="practiceGrid"></div>
+
+            <div class="recovery-table-heading">
+                <h3>Activity Tracker Table</h3>
+                <span class="section-meta">Synced live with your quiz results</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Activity</th>
+                            <th>Best Score</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="practiceTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="practiceEmpty" hidden>
+                No practice activities match this status filter right now.
+            </div>
+        </section>
+    </main>
+
+    <!-- Study Notes Modal (Steps 1 & 2) -->
+    <div class="modal-overlay" id="studyModal" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <span class="section-eyebrow" id="studyModalEyebrow">Step 1: Revise</span>
+                    <h3 id="studyModalTitle">Topic Study Notes</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="studyModalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <p class="assignment-modal-meta" id="studyModalSubtitle">Subject</p>
+            <div class="material-preview-box" id="studyModalBody"></div>
+            <div class="modal-actions">
+                <button type="button" class="section-outline-btn" id="studyModalCancel">Close</button>
+                <button type="button" class="btn-primary" id="studyModalCompleteBtn">Mark Step Complete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Practice & Retest Quiz Modal (Steps 3 & 4) -->
+    <div class="modal-overlay" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle" hidden>
+        <div class="modal-content quiz-modal-wide">
+            <div class="modal-header">
+                <div>
+                    <span class="section-eyebrow" id="quizModalEyebrow">Practice Quiz</span>
+                    <h3 id="quizModalTitle">Topic Check</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="quizModalClose" aria-label="Close quiz modal">&times;</button>
+            </div>
+            <p class="assignment-modal-meta" id="quizModalMeta">Answer all questions to record and upload your score.</p>
+
+            <div id="quizSetSwitcher" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;"></div>
+
+            <form id="quizModalForm">
+                <div id="quizQuestionsContainer" class="quiz-questions-stack"></div>
+                <div id="quizResultBox" class="quiz-result-box" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" class="section-outline-btn" id="quizModalCancel">Close</button>
+                    <button type="button" class="section-outline-btn" id="quizRetryBtn" hidden>Try Again</button>
+                    <button type="submit" class="btn-primary" id="quizSubmitBtn">Submit Answers</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="classioToast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>2026 ClassIO.learning</p>
+        <p>Learn Better. Plan Smarter. Achieve More.</p>
+    </footer>
+
+    <script src="../js/recovery.js"></script>
+</body>
+</html>
